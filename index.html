@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>RevShop — System Diagrams</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Fira+Code:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07111f;--s1:#0b1929;--s2:#0e2035;--s3:#122540;
+  --bd:#1b3354;--b2:#234166;
+  --fg:#dce8f5;--fg2:#8aaac8;--fg3:#4d6d8f;
+  --fire:#ff5a1f;--fire2:#ff7a47;
+  --ice:#29b6f6;--leaf:#26d08a;--violet:#9c6dff;
+  --gold:#ffba2e;--rose:#ff4d7c;
+  --H:'Syne',sans-serif;--B:'Manrope',sans-serif;--M:'Fira Code',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--B);font-size:13.5px;line-height:1.65;overflow-x:hidden}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--fire);border-radius:4px}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(rgba(255,90,31,.02) 1px,transparent 1px),
+             linear-gradient(90deg,rgba(255,90,31,.02) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--fire),var(--gold));z-index:500;transition:width .1s linear}
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(7,17,31,.93);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:50px;
+}
+.logo{font-family:var(--H);font-size:1.15rem;font-weight:800;color:var(--fire);letter-spacing:-1px}
+.logo span{color:var(--fg)}
+.tabs{display:flex}
+.tab{padding:0 1.1rem;height:50px;display:flex;align-items:center;font-size:.75rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--fg3);cursor:pointer;border-bottom:2px solid transparent;text-decoration:none;transition:color .2s,border-color .2s}
+.tab:hover,.tab.active{color:var(--fire);border-color:var(--fire)}
+.vtag{background:var(--fire);color:#fff;font-family:var(--M);font-size:.65rem;padding:2px 9px;border-radius:10px}
+.hero{position:relative;padding:5rem 2rem 4rem;text-align:center;overflow:hidden}
+.glow1{position:absolute;background:radial-gradient(circle,rgba(255,90,31,.12) 0%,transparent 65%);width:700px;height:700px;border-radius:50%;top:-200px;left:50%;transform:translateX(-50%);pointer-events:none}
+.glow2{position:absolute;background:radial-gradient(circle,rgba(41,182,246,.07) 0%,transparent 65%);width:500px;height:500px;border-radius:50%;bottom:-150px;right:5%;pointer-events:none}
+.eyebrow{font-family:var(--M);font-size:.67rem;color:var(--fire);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.2rem;position:relative;z-index:1}
+h1{font-family:var(--H);font-size:clamp(3rem,7vw,5.8rem);font-weight:800;letter-spacing:-3px;line-height:.95;margin-bottom:1.2rem;position:relative;z-index:1}
+.grad{background:linear-gradient(120deg,var(--fire) 0%,var(--fire2) 45%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{color:var(--fg2);max-width:580px;margin:0 auto 2.5rem;font-size:.97rem;line-height:1.85;position:relative;z-index:1}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;position:relative;z-index:1}
+.p{font-family:var(--M);font-size:.64rem;padding:3px 10px;border-radius:3px;border:1px solid;letter-spacing:.4px}
+.p-f{background:rgba(255,90,31,.1);border-color:rgba(255,90,31,.35);color:var(--fire)}
+.p-i{background:rgba(41,182,246,.1);border-color:rgba(41,182,246,.35);color:var(--ice)}
+.p-l{background:rgba(38,208,138,.1);border-color:rgba(38,208,138,.35);color:var(--leaf)}
+.p-v{background:rgba(156,109,255,.1);border-color:rgba(156,109,255,.35);color:var(--violet)}
+.p-g{background:rgba(255,186,46,.1);border-color:rgba(255,186,46,.35);color:var(--gold)}
+.p-r{background:rgba(255,77,124,.1);border-color:rgba(255,77,124,.35);color:var(--rose)}
+.sec{padding:4.5rem 2rem;border-top:1px solid var(--bd);position:relative;z-index:1}
+.w{max-width:1300px;margin:0 auto}
+.stag{font-family:var(--M);font-size:.64rem;color:var(--fire);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:.6rem}
+.stit{font-family:var(--H);font-size:clamp(1.7rem,3vw,2.6rem);font-weight:800;letter-spacing:-1px;margin-bottom:.5rem}
+.ssub{color:var(--fg2);font-size:.88rem;max-width:640px;line-height:1.75}
+
+/* ── ARCH ── */
+.aw{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:2.5rem;margin-top:2rem;overflow-x:auto}
+.arch{min-width:860px;display:flex;flex-direction:column;gap:0}
+.layer{border-radius:10px;border:1.5px solid var(--bd);display:flex;align-items:stretch;overflow:hidden}
+.ls{writing-mode:vertical-rl;transform:rotate(180deg);padding:.7rem .45rem;font-family:var(--M);font-size:.6rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;min-width:34px;flex-shrink:0}
+.lb{flex:1;padding:1rem 1.25rem}
+.lt{font-weight:700;font-size:.85rem;margin-bottom:.5rem}
+.cps{display:flex;flex-wrap:wrap;gap:.3rem}
+.cp{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-family:var(--M);font-size:.64rem;padding:2px 8px;border-radius:3px;color:var(--fg2)}
+.ln{margin-top:.5rem;font-size:.69rem;color:var(--fg3);font-family:var(--M);padding:.3rem .6rem;background:rgba(255,255,255,.02);border-radius:4px;border-left:2px solid var(--bd)}
+.arrw{text-align:center;padding:.35rem 0;color:var(--fg3);font-size:.72rem;display:flex;align-items:center;justify-content:center;gap:.75rem}
+.arrw::before,.arrw::after{content:'';flex:1;height:1px;background:var(--bd)}
+.l-cli{border-color:rgba(41,182,246,.45)}  .l-cli .ls{background:rgba(41,182,246,.09);color:var(--ice)}
+.l-sec{border-color:rgba(255,77,124,.45)}  .l-sec .ls{background:rgba(255,77,124,.09);color:var(--rose)}
+.l-ctl{border-color:rgba(255,90,31,.45)}   .l-ctl .ls{background:rgba(255,90,31,.09);color:var(--fire)}
+.l-svc{border-color:rgba(38,208,138,.45)}  .l-svc .ls{background:rgba(38,208,138,.09);color:var(--leaf)}
+.l-rep{border-color:rgba(156,109,255,.45)} .l-rep .ls{background:rgba(156,109,255,.09);color:var(--violet)}
+.l-db {border-color:rgba(255,186,46,.45)}  .l-db  .ls{background:rgba(255,186,46,.09);color:var(--gold)}
+.l-ext{border-color:rgba(255,255,255,.12)} .l-ext .ls{background:rgba(255,255,255,.03);color:var(--fg3)}
+
+/* ── ERD ── */
+.eo{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:2rem;margin-top:2rem;overflow:auto}
+.ec{position:relative;min-width:1160px;min-height:1020px}
+.ec svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.e{position:absolute;border-radius:8px;overflow:hidden;border:1.5px solid var(--bd);background:var(--s2);min-width:190px;box-shadow:0 6px 30px rgba(0,0,0,.5);z-index:2;transition:transform .2s,box-shadow .2s}
+.e:hover{transform:translateY(-3px);box-shadow:0 12px 48px rgba(0,0,0,.7)}
+.eh{padding:8px 12px;display:flex;align-items:center;gap:7px;font-family:var(--M);font-size:.7rem;font-weight:600}
+.ei{font-size:.88rem}.en{flex:1;letter-spacing:.2px}.eb{font-size:.57rem;opacity:.65;background:rgba(0,0,0,.25);padding:1px 5px;border-radius:7px}
+.eb2{padding:4px 0 6px}
+.f{display:flex;align-items:center;gap:5px;padding:3.5px 12px;font-size:.69rem;transition:background .12s}
+.f:hover{background:rgba(255,255,255,.03)}
+.fi{width:12px;text-align:center;font-size:.67rem;flex-shrink:0}
+.fn{flex:1;font-family:var(--M)}.ft{color:var(--fg3);font-size:.59rem;white-space:nowrap}
+.pk .fn{color:var(--gold);font-weight:600}.fk .fn{color:var(--fire2)}.uq .fn{color:var(--leaf)}
+.dv{height:1px;background:var(--bd);margin:3px 0}
+.nt{padding:3px 12px;font-size:.6rem;color:var(--fg3);font-family:var(--M)}
+/* entity colour themes */
+.e-u{border-color:rgba(255,90,31,.6)}  .e-u .eh{background:linear-gradient(135deg,rgba(255,90,31,.22),rgba(255,90,31,.08));color:#ff7a47}
+.e-c{border-color:rgba(41,182,246,.6)}  .e-c .eh{background:linear-gradient(135deg,rgba(41,182,246,.2),rgba(41,182,246,.07));color:var(--ice)}
+.e-p{border-color:rgba(38,208,138,.6)}  .e-p .eh{background:linear-gradient(135deg,rgba(38,208,138,.2),rgba(38,208,138,.07));color:var(--leaf)}
+.e-o{border-color:rgba(156,109,255,.6)} .e-o .eh{background:linear-gradient(135deg,rgba(156,109,255,.2),rgba(156,109,255,.07));color:var(--violet)}
+.e-oi{border-color:rgba(255,186,46,.6)} .e-oi .eh{background:linear-gradient(135deg,rgba(255,186,46,.2),rgba(255,186,46,.07));color:var(--gold)}
+.e-py{border-color:rgba(255,77,124,.6)} .e-py .eh{background:linear-gradient(135deg,rgba(255,77,124,.2),rgba(255,77,124,.07));color:var(--rose)}
+.e-ca{border-color:rgba(255,90,31,.4)}  .e-ca .eh{background:rgba(255,90,31,.1);color:#ff7a47}
+.e-ci{border-color:rgba(255,90,31,.25)} .e-ci .eh{background:rgba(255,90,31,.06);color:#ff7a47}
+.e-w{border-color:rgba(41,182,246,.4)}  .e-w .eh{background:rgba(41,182,246,.09);color:var(--ice)}
+.e-wj{border-color:rgba(41,182,246,.2)} .e-wj .eh{background:rgba(41,182,246,.05);color:rgba(41,182,246,.75)}
+.e-rv{border-color:rgba(38,208,138,.4)} .e-rv .eh{background:rgba(38,208,138,.09);color:var(--leaf)}
+.e-n{border-color:rgba(255,186,46,.4)}  .e-n .eh{background:rgba(255,186,46,.09);color:var(--gold)}
+.e-ov{border-color:rgba(156,109,255,.3)}.e-ov .eh{background:rgba(156,109,255,.07);color:var(--violet)}
+
+/* legend */
+.leg{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.5rem}
+.li{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:var(--fg2)}
+.ld{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+/* rel table */
+.rl{display:flex;flex-direction:column;gap:5px;margin-top:2rem}
+.rr{display:flex;align-items:center;gap:1rem;padding:8px 14px;border-radius:7px;border:1px solid var(--bd);background:rgba(255,255,255,.015);font-size:.79rem;transition:background .15s,border-color .15s}
+.rr:hover{background:rgba(255,255,255,.03);border-color:var(--b2)}
+.rf{font-family:var(--M);color:var(--fire2);font-weight:600;min-width:145px;font-size:.74rem}
+.ra{color:var(--fg3)}.rt{font-family:var(--M);color:var(--fg);font-weight:600;min-width:130px;font-size:.74rem}
+.rd{color:var(--fg2);flex:1;font-size:.74rem}
+.rb{font-family:var(--M);font-size:.62rem;padding:2px 8px;border-radius:3px;white-space:nowrap}
+.rb11{background:rgba(41,182,246,.15);color:var(--ice)}
+.rb1n{background:rgba(255,90,31,.15);color:var(--fire)}
+.rbmn{background:rgba(156,109,255,.15);color:var(--violet)}
+/* status */
+.sf{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.st{font-family:var(--M);font-size:.7rem;padding:3px 10px;border-radius:4px;font-weight:600}
+.spe{background:rgba(255,186,46,.15);color:var(--gold)}
+.spr{background:rgba(41,182,246,.15);color:var(--ice)}
+.ssh{background:rgba(156,109,255,.15);color:var(--violet)}
+.sde{background:rgba(38,208,138,.15);color:var(--leaf)}
+.sca{background:rgba(255,77,124,.15);color:var(--rose)}
+.ssu{background:rgba(38,208,138,.15);color:var(--leaf)}
+.sfa{background:rgba(255,77,124,.15);color:var(--rose)}
+.sre{background:rgba(255,186,46,.15);color:var(--gold)}
+.sar{color:var(--fg3);font-size:1rem}
+
+/* flow */
+.fwrap{display:flex;flex-direction:column;gap:2.5rem;margin-top:2rem}
+.fcard{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:2rem;overflow-x:auto}
+.ftit{font-family:var(--H);font-size:1.05rem;font-weight:700;margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+
+/* modules */
+.mg{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:2rem}
+.mc{background:var(--s1);border:1.5px solid var(--bd);border-radius:10px;overflow:hidden;transition:transform .2s}
+.mc:hover{transform:translateY(-3px)}
+.mh{padding:.7rem 1rem;font-family:var(--H);font-size:.92rem;font-weight:700}
+.mb{padding:.5rem 1rem 1rem}
+.mi{font-size:.71rem;color:var(--fg2);padding:2px 0;font-family:var(--M)}
+.mi::before{content:'→ ';color:var(--fire);font-size:.66rem}
+.m1{border-color:rgba(255,90,31,.55)}   .m1 .mh{background:rgba(255,90,31,.13);color:#ff7a47}
+.m2{border-color:rgba(38,208,138,.55)}  .m2 .mh{background:rgba(38,208,138,.13);color:var(--leaf)}
+.m3{border-color:rgba(41,182,246,.55)}  .m3 .mh{background:rgba(41,182,246,.13);color:var(--ice)}
+.m4{border-color:rgba(156,109,255,.55)} .m4 .mh{background:rgba(156,109,255,.13);color:var(--violet)}
+.m5{border-color:rgba(255,186,46,.55)}  .m5 .mh{background:rgba(255,186,46,.13);color:var(--gold)}
+
+@media(max-width:900px){.mg{grid-template-columns:1fr 1fr}.tabs{display:none}}
+footer{text-align:center;padding:2rem;border-top:1px solid var(--bd);background:var(--s1);color:var(--fg3);font-size:.8rem;position:relative;z-index:1}
+footer strong{color:var(--fire)}
+code{font-family:var(--M);color:var(--leaf);font-size:.85em}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav>
+  <div class="logo">Rev<span>Shop</span></div>
+  <div class="tabs">
+    <a class="tab" href="#arch">Architecture</a>
+    <a class="tab" href="#erd">ERD</a>
+    <a class="tab" href="#flows">User Flows</a>
+    <a class="tab" href="#modules">Modules</a>
+  </div>
+  <span class="vtag">v1.0.0</span>
+</nav>
+
+<div class="hero">
+  <div class="glow1"></div><div class="glow2"></div>
+  <div class="eyebrow">System Diagrams · Spring Boot 3.2 · March 2026</div>
+  <h1>Rev<span class="grad">Shop</span></h1>
+  <p class="sub">Architecture · ERD · User Flows · Module Ownership — every diagram built directly from source code. 12 entities, 13 tables, 3 roles, 40+ tests.</p>
+  <div class="pills">
+    <span class="p p-f">Java 17</span><span class="p p-i">Spring Boot 3.2</span>
+    <span class="p p-l">MySQL 8.0</span><span class="p p-v">Spring Security + JWT</span>
+    <span class="p p-g">Razorpay HMAC</span><span class="p p-r">Gmail SMTP OTP</span>
+    <span class="p p-f">12 JPA Entities</span><span class="p p-i">11 @Transactional Services</span>
+    <span class="p p-l">40+ JUnit Tests</span>
+  </div>
+</div>
+
+<!-- ══════════════════ ARCHITECTURE ══════════════════ -->
+<section class="sec" id="arch">
+<div class="w">
+  <div class="stag">01 · Architecture</div>
+  <h2 class="stit">Layered System Architecture</h2>
+  <p class="ssub">Six distinct layers with clear boundaries. DTOs enforce entity isolation. <code>@Transactional</code> at class-level on all services eliminates lazy-loading failures.</p>
+
+  <div class="aw"><div class="arch">
+
+    <div class="layer l-cli">
+      <div class="ls">Client</div>
+      <div class="lb">
+        <div class="lt">🌐 Browser / View Layer</div>
+        <div class="cps">
+          <span class="cp">Thymeleaf 3.1 — server-side HTML rendering</span>
+          <span class="cp">Bootstrap 5.3 — responsive layout & components</span>
+          <span class="cp">Font Awesome 6 — iconography</span>
+          <span class="cp">Razorpay.js — payment checkout popup (UPI / Card / NetBanking)</span>
+          <span class="cp">Playfair Display + DM Sans — typography</span>
+          <span class="cp">45+ HTML templates: auth · admin · seller · buyer · error</span>
+        </div>
+        <div class="ln">Theme: #0A1628 navy background · #FF6B35 primary accent · Dark scheme throughout all pages</div>
+      </div>
+    </div>
+    <div class="arrw">HTTP GET / POST — Thymeleaf form submissions + Razorpay.js payment callback</div>
+
+    <div class="layer l-sec">
+      <div class="ls">Security</div>
+      <div class="lb">
+        <div class="lt">🔒 Spring Security 6 — Filter Chain</div>
+        <div class="cps">
+          <span class="cp">JwtAuthenticationFilter — OncePerRequestFilter — reads HttpOnly "jwt" cookie</span>
+          <span class="cp">JwtUtil — validateToken() · extractEmail() · extractRole() · HMAC-SHA256 signing</span>
+          <span class="cp">UserDetailsServiceImpl — loadUserByUsername(email) → checks enabled + blocked before granting access</span>
+          <span class="cp">SecurityConfig — filter chain definition, URL matchers per role, BCryptPasswordEncoder bean</span>
+        </div>
+        <div class="ln">Public: / /auth/** /product/** /uploads/** &nbsp;|&nbsp; BUYER: /buyer/** &nbsp;|&nbsp; SELLER: /seller/** &nbsp;|&nbsp; ADMIN: /admin/**</div>
+      </div>
+    </div>
+    <div class="arrw">Authenticated request — SecurityContextHolder populated — @AuthenticationPrincipal resolves email</div>
+
+    <div class="layer l-ctl">
+      <div class="ls">Controllers</div>
+      <div class="lb">
+        <div class="lt">🎮 Controller Layer — 6 Controllers</div>
+        <div class="cps">
+          <span class="cp">AuthController /auth/** — register · login · logout · OTP verify · resend OTP · forgot/reset password</span>
+          <span class="cp">AdminController /admin/** — @PreAuthorize("hasRole('ADMIN')")</span>
+          <span class="cp">SellerController /seller/** — @PreAuthorize("hasRole('SELLER')")</span>
+          <span class="cp">BuyerController /buyer/** — @PreAuthorize("hasRole('BUYER')")</span>
+          <span class="cp">PaymentController /buyer/checkout + /buyer/payment/callback — Razorpay HMAC verification</span>
+          <span class="cp">HomeController / and /product/{id} — public, no authentication required</span>
+        </div>
+        <div class="ln">Rule: controllers receive DTOs only — JPA entities never reach the view layer — @AuthenticationPrincipal UserDetails to get email</div>
+      </div>
+    </div>
+    <div class="arrw">DTOs in / DTOs out — null-safe toDTO() mappers — entities never cross this boundary</div>
+
+    <div class="layer l-svc">
+      <div class="ls">Services</div>
+      <div class="lb">
+        <div class="lt">⚙️ Service Layer — 11 Services — ALL <code>@Transactional</code> at class level</div>
+        <div class="cps">
+          <span class="cp">AuthService — register · sendOtp · verifyOtp · login · getRoleFromToken · resetPassword</span>
+          <span class="cp">AdminService — getDashboardStats (counts + revenue) · blockUser · unblockUser · removeProduct · removeReview</span>
+          <span class="cp">ProductService — addProduct · updateProduct (ownership check) · deleteProduct · searchProducts · filterByCategory · toggle</span>
+          <span class="cp">CategoryService — getAllCategories · addCategory (duplicate name check) · deleteCategory</span>
+          <span class="cp">CartService — getOrCreate · addToCart (stock check) · removeFromCart · updateQuantity · clearCart · calculateTotal · getCartItemCount</span>
+          <span class="cp">WishlistService — getOrCreate · addToWishlist · removeFromWishlist · moveToCart · isInWishlist</span>
+          <span class="cp">OrderService — placeOrder (stock deduct + price snapshot) · cancelOrder (stock restore) · updateOrderStatus · getOrderHistory</span>
+          <span class="cp">PaymentService — createRazorpayOrder (amount × 100 paise) · confirmPayment (HMAC-SHA256 verify)</span>
+          <span class="cp">ReviewService — addReview (duplicate check) · getReviewsByProduct · getAverageRating · hasAlreadyReviewed</span>
+          <span class="cp">NotificationService — send · getNotifications · getUnreadCount · markAsRead · markAllAsRead</span>
+          <span class="cp">EmailService — @Async sendOtpEmail via Gmail SMTP (non-blocking, ThreadPoolTaskExecutor)</span>
+        </div>
+        <div class="ln">@Transactional class-level → Hibernate session stays open → eliminates LazyInitializationException · toDTO() null-safe · List.of() fallback on any exception → no Thymeleaf NPEs</div>
+      </div>
+    </div>
+    <div class="arrw">@Transactional session boundary — JPA queries execute inside persistent context — lazy associations safely traversable</div>
+
+    <div class="layer l-rep">
+      <div class="ls">Repos</div>
+      <div class="lb">
+        <div class="lt">🗂️ Repository Layer — 12 Spring Data JPA Interfaces</div>
+        <div class="cps">
+          <span class="cp">UserRepository — findByEmail · existsByEmail</span>
+          <span class="cp">ProductRepository — findByActiveTrue · findBySeller · findByStockQuantityEquals(0) · findByNameContainingIgnoreCaseAndActiveTrue</span>
+          <span class="cp">CategoryRepository — existsByName</span>
+          <span class="cp">OrderRepository — findByBuyerOrderByOrderedAtDesc · @Query SUM(totalAmount) for revenue</span>
+          <span class="cp">CartRepository — findByUser: Optional&lt;Cart&gt;</span>
+          <span class="cp">CartItemRepository — findByCartAndProduct · deleteByCart</span>
+          <span class="cp">WishlistRepository — findByUser: Optional&lt;Wishlist&gt;</span>
+          <span class="cp">ReviewRepository — existsByProductAndBuyer · @Query SELECT AVG(r.rating)</span>
+          <span class="cp">NotificationRepository — findByUserAndIsReadFalse · countByUserAndIsReadFalse</span>
+          <span class="cp">PaymentRepository — findByRazorpayOrderId</span>
+          <span class="cp">OtpVerificationRepository — findByEmail · findByEmailAndUsedFalse</span>
+          <span class="cp">OrderItemRepository — findByOrder</span>
+        </div>
+      </div>
+    </div>
+    <div class="arrw">JPA / Hibernate ORM — JPQL queries — auto-DDL — lazy loading — cascade rules — unique constraints enforced at DB level</div>
+
+    <div class="layer l-db">
+      <div class="ls">Database</div>
+      <div class="lb">
+        <div class="lt">🐬 MySQL 8.0 — 13 Tables</div>
+        <div class="cps">
+          <span class="cp">users</span><span class="cp">categories</span><span class="cp">products</span>
+          <span class="cp">carts</span><span class="cp">cart_items</span>
+          <span class="cp">wishlists</span><span class="cp">wishlist_products (M:N junction)</span>
+          <span class="cp">orders</span><span class="cp">order_items</span>
+          <span class="cp">payments</span><span class="cp">reviews</span>
+          <span class="cp">notifications</span><span class="cp">otp_verifications</span>
+        </div>
+        <div class="ln">UTF8MB4 charset · InnoDB engine · Hibernate auto-DDL (update prod / create-drop test) · unique constraints at DB + application level</div>
+      </div>
+    </div>
+    <div class="arrw">External service calls — outbound HTTP from service layer — async where possible</div>
+
+    <div class="layer l-ext">
+      <div class="ls">External</div>
+      <div class="lb">
+        <div class="lt">🌍 External Services</div>
+        <div class="cps">
+          <span class="cp">Razorpay API — POST /v1/orders (amount in paise) → server verifies HMAC-SHA256 on every callback before marking SUCCESS</span>
+          <span class="cp">Gmail SMTP — smtp.gmail.com:587 STARTTLS — OTP + order emails via JavaMailSender — @Async ThreadPoolTaskExecutor</span>
+          <span class="cp">dotenv-java (cdimascio) — reads .env at JVM startup via static{} block — no secrets in application.properties</span>
+        </div>
+      </div>
+    </div>
+
+  </div></div>
+</div>
+</section>
+
+<!-- ══════════════════ ERD ══════════════════ -->
+<section class="sec" id="erd">
+<div class="w">
+  <div class="stag">02 · Database Design</div>
+  <h2 class="stit">Entity Relationship Diagram</h2>
+  <p class="ssub">12 JPA entities → 13 MySQL tables. Every field, type, constraint, and relationship sourced directly from the Java entity files.</p>
+
+  <div class="leg">
+    <div class="li"><div class="ld" style="background:var(--gold)"></div>PK — Primary Key</div>
+    <div class="li"><div class="ld" style="background:var(--fire2)"></div>FK — Foreign Key</div>
+    <div class="li"><div class="ld" style="background:var(--leaf)"></div>UQ — Unique Constraint</div>
+    <div class="li"><div class="ld" style="background:rgba(255,90,31,.6);border:1px solid var(--fire)"></div>User / Cart / Session</div>
+    <div class="li"><div class="ld" style="background:rgba(38,208,138,.6);border:1px solid var(--leaf)"></div>Product / Catalog</div>
+    <div class="li"><div class="ld" style="background:rgba(156,109,255,.6);border:1px solid var(--violet)"></div>Order / Commerce</div>
+    <div class="li"><div class="ld" style="background:rgba(255,77,124,.6);border:1px solid var(--rose)"></div>Payment</div>
+    <div class="li"><div class="ld" style="background:rgba(255,186,46,.6);border:1px solid var(--gold)"></div>Engagement</div>
+  </div>
+
+  <div class="eo"><div class="ec" style="min-height:1040px">
+
+    <!-- SVG LINES -->
+    <svg width="1160" height="1040" viewBox="0 0 1160 1040">
+      <defs>
+        <marker id="mD"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(110,140,175,.65)"/></marker>
+        <marker id="mF"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,90,31,.7)"/></marker>
+        <marker id="mI"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(41,182,246,.7)"/></marker>
+        <marker id="mL"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(38,208,138,.7)"/></marker>
+        <marker id="mV"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(156,109,255,.7)"/></marker>
+        <marker id="mG"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,186,46,.7)"/></marker>
+        <marker id="mR"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,77,124,.7)"/></marker>
+        <marker id="cF"  markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><circle cx="3" cy="3" r="2.5" fill="none" stroke="rgba(255,90,31,.7)" stroke-width="1.2"/></marker>
+        <marker id="cI"  markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><circle cx="3" cy="3" r="2.5" fill="none" stroke="rgba(41,182,246,.7)" stroke-width="1.2"/></marker>
+        <marker id="cL"  markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><circle cx="3" cy="3" r="2.5" fill="none" stroke="rgba(38,208,138,.7)" stroke-width="1.2"/></marker>
+        <marker id="cV"  markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><circle cx="3" cy="3" r="2.5" fill="none" stroke="rgba(156,109,255,.7)" stroke-width="1.2"/></marker>
+        <marker id="cG"  markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><circle cx="3" cy="3" r="2.5" fill="none" stroke="rgba(255,186,46,.7)" stroke-width="1.2"/></marker>
+      </defs>
+
+      <!-- users → carts 1:1 -->
+      <path d="M100 205 L100 480" stroke="rgba(255,90,31,.55)" stroke-width="1.8" fill="none" marker-start="url(#cF)" marker-end="url(#mF)"/>
+      <text x="106" y="350" fill="rgba(255,90,31,.8)" font-size="9.5" font-family="Fira Code">1:1</text>
+
+      <!-- users → wishlists 1:1 (dashed) -->
+      <path d="M60 205 Q54 790 86 800" stroke="rgba(41,182,246,.45)" stroke-width="1.8" fill="none" stroke-dasharray="6,3" marker-start="url(#cI)" marker-end="url(#mI)"/>
+      <text x="32" y="510" fill="rgba(41,182,246,.7)" font-size="9" font-family="Fira Code" transform="rotate(-90,32,510)">1:1 wishlist</text>
+
+      <!-- users → orders 1:N (dashed) -->
+      <path d="M210 155 Q590 130 622 255" stroke="rgba(156,109,255,.5)" stroke-width="1.8" fill="none" stroke-dasharray="6,3" marker-start="url(#cV)" marker-end="url(#mV)"/>
+      <text x="410" y="125" fill="rgba(156,109,255,.8)" font-size="9.5" font-family="Fira Code" text-anchor="middle">buyer 1:N</text>
+
+      <!-- users → notifications 1:N (dashed) -->
+      <path d="M210 175 Q940 165 952 650" stroke="rgba(255,186,46,.28)" stroke-width="1.8" fill="none" stroke-dasharray="5,4" marker-start="url(#cG)" marker-end="url(#mG)"/>
+
+      <!-- users → reviews 1:N (dashed) -->
+      <path d="M210 165 Q870 120 872 470" stroke="rgba(38,208,138,.28)" stroke-width="1.8" fill="none" stroke-dasharray="5,4" marker-end="url(#mL)"/>
+
+      <!-- users (seller) → products 1:N -->
+      <path d="M210 135 Q210 375 297 395" stroke="rgba(38,208,138,.55)" stroke-width="1.8" fill="none" marker-start="url(#cL)" marker-end="url(#mL)"/>
+      <text x="174" y="278" fill="rgba(38,208,138,.8)" font-size="9.5" font-family="Fira Code">seller 1:N</text>
+
+      <!-- categories → products 1:N -->
+      <path d="M490 100 L490 380" stroke="rgba(41,182,246,.55)" stroke-width="1.8" fill="none" marker-start="url(#cI)" marker-end="url(#mI)"/>
+      <text x="496" y="248" fill="rgba(41,182,246,.8)" font-size="9.5" font-family="Fira Code">1:N</text>
+
+      <!-- carts → cart_items 1:N -->
+      <path d="M155 565 L155 655" stroke="rgba(255,90,31,.55)" stroke-width="1.8" fill="none" marker-start="url(#cF)" marker-end="url(#mF)"/>
+      <text x="160" y="616" fill="rgba(255,90,31,.8)" font-size="9.5" font-family="Fira Code">1:N</text>
+
+      <!-- products → cart_items (dashed) -->
+      <path d="M295 445 Q218 445 218 690" stroke="rgba(255,90,31,.28)" stroke-width="1.8" fill="none" stroke-dasharray="4,3" marker-end="url(#mF)"/>
+
+      <!-- wishlists → wishlist_products -->
+      <path d="M230 840 L297 840" stroke="rgba(41,182,246,.5)" stroke-width="1.8" fill="none" marker-end="url(#mI)"/>
+      <text x="240" y="830" fill="rgba(41,182,246,.75)" font-size="9.5" font-family="Fira Code">M:N</text>
+
+      <!-- products → order_items (dashed) -->
+      <path d="M490 480 Q560 500 612 572" stroke="rgba(255,186,46,.38)" stroke-width="1.8" fill="none" stroke-dasharray="4,3" marker-end="url(#mG)"/>
+
+      <!-- orders → order_items 1:N -->
+      <path d="M660 462 L660 555" stroke="rgba(156,109,255,.55)" stroke-width="1.8" fill="none" marker-start="url(#cV)" marker-end="url(#mV)"/>
+      <text x="665" y="515" fill="rgba(156,109,255,.8)" font-size="9.5" font-family="Fira Code">1:N</text>
+
+      <!-- orders → payments 1:1 -->
+      <path d="M800 322 L842 322" stroke="rgba(255,77,124,.65)" stroke-width="1.8" fill="none" marker-end="url(#mR)"/>
+      <text x="805" y="314" fill="rgba(255,77,124,.9)" font-size="9.5" font-family="Fira Code">1:1</text>
+
+      <!-- products → reviews 1:N (dashed) -->
+      <path d="M590 402 Q852 352 862 472" stroke="rgba(38,208,138,.42)" stroke-width="1.8" fill="none" stroke-dasharray="5,3" marker-start="url(#cL)" marker-end="url(#mL)"/>
+      <text x="730" y="342" fill="rgba(38,208,138,.75)" font-size="9.5" font-family="Fira Code" text-anchor="middle">1:N</text>
+
+      <!-- endpoint dots -->
+      <circle cx="100" cy="205" r="3.5" fill="rgba(255,90,31,.8)"/>
+      <circle cx="210" cy="135" r="3.5" fill="rgba(38,208,138,.8)"/>
+      <circle cx="210" cy="155" r="3.5" fill="rgba(156,109,255,.8)"/>
+      <circle cx="800" cy="322" r="3.5" fill="rgba(255,77,124,.8)"/>
+      <circle cx="490" cy="100" r="3.5" fill="rgba(41,182,246,.8)"/>
+      <circle cx="155" cy="565" r="3.5" fill="rgba(255,90,31,.8)"/>
+      <circle cx="660" cy="462" r="3.5" fill="rgba(156,109,255,.8)"/>
+    </svg>
+
+    <!-- ENTITY CARDS -->
+
+    <!-- USERS -->
+    <div class="e e-u" style="left:14px;top:50px;min-width:200px">
+      <div class="eh"><span class="ei">👤</span><span class="en">users</span><span class="eb">BUYER · SELLER · ADMIN</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">firstName</span><span class="ft">VARCHAR NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">lastName</span><span class="ft">VARCHAR NN</span></div>
+        <div class="f uq"><span class="fi">◇</span><span class="fn">email</span><span class="ft">VARCHAR UQ NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">password</span><span class="ft">VARCHAR (BCrypt)</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">phone</span><span class="ft">VARCHAR NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">role</span><span class="ft">ENUM NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">enabled</span><span class="ft">BOOL DEFAULT false</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">blocked</span><span class="ft">BOOL DEFAULT false</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">createdAt</span><span class="ft">TIMESTAMP</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">updatedAt</span><span class="ft">TIMESTAMP</span></div>
+        <div class="dv"></div>
+        <div class="nt">Role enum: BUYER | SELLER | ADMIN</div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="e e-c" style="left:315px;top:20px;min-width:200px">
+      <div class="eh"><span class="ei">🗂️</span><span class="en">categories</span><span class="eb">Admin-managed</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f uq"><span class="fi">◇</span><span class="fn">name</span><span class="ft">VARCHAR UQ NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">description</span><span class="ft">VARCHAR</span></div>
+        <div class="dv"></div>
+        <div class="nt">cascade ALL → products · duplicate name rejected</div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="e e-p" style="left:295px;top:360px;min-width:218px">
+      <div class="eh"><span class="ei">📦</span><span class="en">products</span><span class="eb">Seller-listed</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">name</span><span class="ft">VARCHAR NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">description</span><span class="ft">TEXT(2000)</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">price</span><span class="ft">DECIMAL NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">mrp</span><span class="ft">DECIMAL NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">discountPercent</span><span class="ft">INT DEFAULT 0</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">stockQuantity</span><span class="ft">INT DEFAULT 0</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">imageUrl</span><span class="ft">VARCHAR</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">active</span><span class="ft">BOOL DEFAULT true</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">category_id</span><span class="ft">FK→categories</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">seller_id</span><span class="ft">FK→users NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">createdAt</span><span class="ft">TIMESTAMP</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">updatedAt</span><span class="ft">TIMESTAMP</span></div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="e e-o" style="left:578px;top:238px;min-width:222px">
+      <div class="eh"><span class="ei">📋</span><span class="en">orders</span><span class="eb">5-status lifecycle</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">buyer_id</span><span class="ft">FK→users NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">totalAmount</span><span class="ft">DECIMAL NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">status</span><span class="ft">ENUM DEFAULT PENDING</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">shippingAddress</span><span class="ft">VARCHAR NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">city</span><span class="ft">VARCHAR</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">state</span><span class="ft">VARCHAR</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">pincode</span><span class="ft">VARCHAR</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">orderedAt</span><span class="ft">TIMESTAMP (@PrePersist)</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">updatedAt</span><span class="ft">TIMESTAMP (@PreUpdate)</span></div>
+        <div class="dv"></div>
+        <div class="nt">PENDING · PROCESSING · SHIPPED · DELIVERED · CANCELLED</div>
+      </div>
+    </div>
+
+    <!-- ORDER_ITEMS -->
+    <div class="e e-oi" style="left:592px;top:542px;min-width:220px">
+      <div class="eh"><span class="ei">🧾</span><span class="en">order_items</span><span class="eb">price snapshot</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">order_id</span><span class="ft">FK→orders NN</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">product_id</span><span class="ft">FK→products NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">quantity</span><span class="ft">INT NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">price</span><span class="ft">DECIMAL NN ← snapshot</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">mrp</span><span class="ft">DECIMAL NN ← snapshot</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">discountPercent</span><span class="ft">INT NN ← snapshot</span></div>
+        <div class="dv"></div>
+        <div class="nt">cascade ALL · price captured at time of purchase</div>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="e e-py" style="left:842px;top:238px;min-width:215px">
+      <div class="eh"><span class="ei">💳</span><span class="en">payments</span><span class="eb">Razorpay / COD</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f fk uq"><span class="fi">🔗</span><span class="fn">order_id</span><span class="ft">FK→orders UQ NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">amount</span><span class="ft">DECIMAL NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">status</span><span class="ft">ENUM DEFAULT PENDING</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">paymentMethod</span><span class="ft">ENUM</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">razorpayOrderId</span><span class="ft">VARCHAR</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">razorpayPaymentId</span><span class="ft">VARCHAR</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">razorpaySignature</span><span class="ft">VARCHAR (HMAC)</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">paidAt</span><span class="ft">TIMESTAMP</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">createdAt</span><span class="ft">TIMESTAMP (@PrePersist)</span></div>
+        <div class="dv"></div>
+        <div class="nt">status: PENDING · SUCCESS · FAILED · REFUNDED</div>
+        <div class="nt">method: COD · RAZORPAY</div>
+      </div>
+    </div>
+
+    <!-- CARTS -->
+    <div class="e e-ca" style="left:14px;top:478px;min-width:185px">
+      <div class="eh"><span class="ei">🛒</span><span class="en">carts</span><span class="eb">1 per buyer</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f fk uq"><span class="fi">🔗</span><span class="fn">user_id</span><span class="ft">FK→users UQ NN</span></div>
+        <div class="dv"></div>
+        <div class="nt">@OneToOne · auto-created on first access</div>
+        <div class="nt">cascade ALL + orphanRemoval on items</div>
+      </div>
+    </div>
+
+    <!-- CART_ITEMS -->
+    <div class="e e-ci" style="left:14px;top:648px;min-width:202px">
+      <div class="eh"><span class="ei">🔸</span><span class="en">cart_items</span><span class="eb">line items</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">cart_id</span><span class="ft">FK→carts NN</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">product_id</span><span class="ft">FK→products NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">quantity</span><span class="ft">INT DEFAULT 1</span></div>
+        <div class="dv"></div>
+        <div class="nt">cascade ALL · orphanRemoval=true · cleared after checkout</div>
+      </div>
+    </div>
+
+    <!-- WISHLISTS -->
+    <div class="e e-w" style="left:14px;top:792px;min-width:185px">
+      <div class="eh"><span class="ei">❤️</span><span class="en">wishlists</span><span class="eb">1 per buyer</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f fk uq"><span class="fi">🔗</span><span class="fn">user_id</span><span class="ft">FK→users UQ NN</span></div>
+        <div class="dv"></div>
+        <div class="nt">@OneToOne · auto-created on first access</div>
+        <div class="nt">@ManyToMany products via junction table</div>
+      </div>
+    </div>
+
+    <!-- WISHLIST_PRODUCTS -->
+    <div class="e e-wj" style="left:295px;top:812px;min-width:200px">
+      <div class="eh"><span class="ei">⟷</span><span class="en">wishlist_products</span></div>
+      <div class="eb2">
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">wishlist_id</span><span class="ft">FK→wishlists</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">product_id</span><span class="ft">FK→products</span></div>
+        <div class="dv"></div>
+        <div class="nt">M:N junction · @JoinTable defined on Wishlist entity</div>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="e e-rv" style="left:842px;top:462px;min-width:218px">
+      <div class="eh"><span class="ei">⭐</span><span class="en">reviews</span><span class="eb">1 per buyer/product</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">product_id</span><span class="ft">FK→products NN</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">buyer_id</span><span class="ft">FK→users NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">rating</span><span class="ft">INT (1–5) NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">comment</span><span class="ft">TEXT(1000)</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">createdAt</span><span class="ft">TIMESTAMP</span></div>
+        <div class="dv"></div>
+        <div class="f uq"><span class="fi">◇</span><span class="fn">UNIQUE(product_id, buyer_id)</span></div>
+        <div class="nt">@Table uniqueConstraints enforced at DB level</div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="e e-n" style="left:842px;top:682px;min-width:222px">
+      <div class="eh"><span class="ei">🔔</span><span class="en">notifications</span><span class="eb">6 types</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f fk"><span class="fi">🔗</span><span class="fn">user_id</span><span class="ft">FK→users NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">title</span><span class="ft">VARCHAR</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">message</span><span class="ft">VARCHAR NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">type</span><span class="ft">ENUM DEFAULT GENERAL</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">isRead</span><span class="ft">BOOL DEFAULT false</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">createdAt</span><span class="ft">TIMESTAMP</span></div>
+        <div class="dv"></div>
+        <div class="nt">ORDER_PLACED · ORDER_STATUS_UPDATED · LOW_STOCK</div>
+        <div class="nt">REVIEW_ADDED · ACCOUNT_BLOCKED · GENERAL</div>
+      </div>
+    </div>
+
+    <!-- OTP_VERIFICATIONS -->
+    <div class="e e-ov" style="left:578px;top:748px;min-width:205px">
+      <div class="eh"><span class="ei">🔐</span><span class="en">otp_verifications</span></div>
+      <div class="eb2">
+        <div class="f pk"><span class="fi">🔑</span><span class="fn">id</span><span class="ft">BIGINT PK AI</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">email</span><span class="ft">VARCHAR NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">otp</span><span class="ft">VARCHAR(6) NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">expiresAt</span><span class="ft">TIMESTAMP NN</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">used</span><span class="ft">BOOL DEFAULT false</span></div>
+        <div class="f">  <span class="fi"> </span><span class="fn">createdAt</span><span class="ft">TIMESTAMP</span></div>
+        <div class="dv"></div>
+        <div class="nt">⚠ No FK to users — email string match only</div>
+        <div class="nt">isExpired() helper · 10-minute expiry window</div>
+      </div>
+    </div>
+
+  </div></div>
+
+  <!-- STATUS FLOWS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem">
+    <div style="background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:1.25rem">
+      <div style="font-family:var(--M);font-size:.67rem;color:var(--violet);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.8rem">Order Status Flow</div>
+      <div class="sf">
+        <span class="st spe">PENDING</span><span class="sar">→</span>
+        <span class="st spr">PROCESSING</span><span class="sar">→</span>
+        <span class="st ssh">SHIPPED</span><span class="sar">→</span>
+        <span class="st sde">DELIVERED</span>
+      </div>
+      <div style="margin-top:.7rem;color:var(--fg3);font-size:.73rem">Any non-DELIVERED state → <span class="st sca" style="font-size:.68rem">CANCELLED</span> — stock restored per OrderItem quantity</div>
+    </div>
+    <div style="background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:1.25rem">
+      <div style="font-family:var(--M);font-size:.67rem;color:var(--rose);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.8rem">Payment Status Flow</div>
+      <div class="sf">
+        <span class="st spe">PENDING</span><span class="sar">→</span><span class="st ssu">SUCCESS</span>
+        <span style="color:var(--fg3);margin:0 .5rem;font-size:.8rem">or</span>
+        <span class="st spe">PENDING</span><span class="sar">→</span><span class="st sfa">FAILED</span><span class="sar">→</span><span class="st sre">REFUNDED</span>
+      </div>
+      <div style="margin-top:.7rem;color:var(--fg3);font-size:.73rem">COD → immediate SUCCESS · Razorpay → HMAC-SHA256 verified before SUCCESS</div>
+    </div>
+  </div>
+
+  <!-- RELATIONSHIPS TABLE -->
+  <div style="margin-top:2rem">
+    <div style="font-family:var(--M);font-size:.67rem;color:var(--fg3);letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem">All 12 Relationships</div>
+    <div class="rl">
+      <div class="rr"><span class="rf">users</span><span class="ra">──</span><span class="rt">carts</span><span class="rd">1:1 — auto-created · user_id UNIQUE · cascade ALL</span><span class="rb rb11">1 : 1</span></div>
+      <div class="rr"><span class="rf">users</span><span class="ra">──</span><span class="rt">wishlists</span><span class="rd">1:1 — auto-created · user_id UNIQUE · @ManyToMany products inside</span><span class="rb rb11">1 : 1</span></div>
+      <div class="rr"><span class="rf">orders</span><span class="ra">──</span><span class="rt">payments</span><span class="rd">1:1 — one payment per order · order_id UNIQUE in payments · cascade ALL</span><span class="rb rb11">1 : 1</span></div>
+      <div class="rr"><span class="rf">users (SELLER)</span><span class="ra">─</span><span class="rt">products</span><span class="rd">Seller owns products · seller_id FK · ownership verified before edit/delete</span><span class="rb rb1n">1 : N</span></div>
+      <div class="rr"><span class="rf">categories</span><span class="ra">──</span><span class="rt">products</span><span class="rd">Category contains products · cascade ALL · @OneToMany mappedBy="category"</span><span class="rb rb1n">1 : N</span></div>
+      <div class="rr"><span class="rf">users (BUYER)</span><span class="ra">─</span><span class="rt">orders</span><span class="rd">Buyer places many orders · buyer_id FK · sorted by orderedAt DESC</span><span class="rb rb1n">1 : N</span></div>
+      <div class="rr"><span class="rf">orders</span><span class="ra">──</span><span class="rt">order_items</span><span class="rd">Line items with price snapshot · cascade ALL · @OneToMany mappedBy="order"</span><span class="rb rb1n">1 : N</span></div>
+      <div class="rr"><span class="rf">carts</span><span class="ra">──</span><span class="rt">cart_items</span><span class="rd">Cart holds items · cascade ALL + orphanRemoval · cleared post-checkout</span><span class="rb rb1n">1 : N</span></div>
+      <div class="rr"><span class="rf">users (BUYER)</span><span class="ra">─</span><span class="rt">reviews</span><span class="rd">Buyer reviews products · part of UNIQUE(product_id, buyer_id) constraint</span><span class="rb rb1n">1 : N</span></div>
+      <div class="rr"><span class="rf">products</span><span class="ra">──</span><span class="rt">reviews</span><span class="rd">Product accumulates reviews · avg rating via @Query SELECT AVG(r.rating)</span><span class="rb rb1n">1 : N</span></div>
+      <div class="rr"><span class="rf">users</span><span class="ra">──</span><span class="rt">notifications</span><span class="rd">Users receive typed notifications · 6 NotificationType enum values</span><span class="rb rb1n">1 : N</span></div>
+      <div class="rr"><span class="rf">wishlists ↔ products</span><span class="ra"></span><span class="rt">M:N junction</span><span class="rd">via wishlist_products table · @JoinTable defined on Wishlist entity</span><span class="rb rbmn">M : N</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════ USER FLOWS ══════════════════ -->
+<section class="sec" id="flows">
+<div class="w">
+  <div class="stag">03 · User Flows</div>
+  <h2 class="stit">Critical Path Diagrams</h2>
+  <p class="ssub">All paths derived from actual controller and service code — every branch, validation point, and redirect shown exactly as implemented.</p>
+
+  <div class="fwrap">
+
+    <!-- AUTH FLOW -->
+    <div class="fcard">
+      <div class="ftit">🔐 Registration &amp; Authentication Flow</div>
+      <svg viewBox="0 0 960 230" style="min-width:760px;max-width:100%;height:auto;display:block;font-family:Fira Code">
+        <defs>
+          <marker id="af"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,90,31,.75)"/></marker>
+          <marker id="ai"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(41,182,246,.75)"/></marker>
+          <marker id="al"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(38,208,138,.75)"/></marker>
+          <marker id="ag"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,186,46,.75)"/></marker>
+          <marker id="ar"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,77,124,.75)"/></marker>
+          <marker id="av"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(156,109,255,.75)"/></marker>
+        </defs>
+        <!-- step circles -->
+        <circle cx="65"  cy="74" r="9" fill="none" stroke="rgba(255,90,31,.55)"   stroke-width="1.2"/>
+        <text   x="65"   y="78"  text-anchor="middle" fill="rgba(255,90,31,.9)"   font-size="8.5" font-weight="600">1</text>
+        <circle cx="200" cy="74" r="9" fill="none" stroke="rgba(41,182,246,.55)"  stroke-width="1.2"/>
+        <text   x="200"  y="78"  text-anchor="middle" fill="rgba(41,182,246,.9)"  font-size="8.5" font-weight="600">2</text>
+        <circle cx="335" cy="74" r="9" fill="none" stroke="rgba(38,208,138,.55)"  stroke-width="1.2"/>
+        <text   x="335"  y="78"  text-anchor="middle" fill="rgba(38,208,138,.9)"  font-size="8.5" font-weight="600">3</text>
+        <circle cx="470" cy="74" r="9" fill="none" stroke="rgba(255,90,31,.55)"   stroke-width="1.2"/>
+        <text   x="470"  y="78"  text-anchor="middle" fill="rgba(255,90,31,.9)"   font-size="8.5" font-weight="600">4</text>
+        <circle cx="610" cy="74" r="9" fill="none" stroke="rgba(255,186,46,.55)"  stroke-width="1.2"/>
+        <text   x="610"  y="78"  text-anchor="middle" fill="rgba(255,186,46,.9)"  font-size="8.5" font-weight="600">5</text>
+        <circle cx="762" cy="74" r="9" fill="none" stroke="rgba(38,208,138,.55)"  stroke-width="1.2"/>
+        <text   x="762"  y="78"  text-anchor="middle" fill="rgba(38,208,138,.9)"  font-size="8.5" font-weight="600">6</text>
+
+        <!-- box 1: REGISTER -->
+        <rect x="10"  y="84" width="110" height="52" rx="7" fill="#0e2035" stroke="rgba(255,90,31,.55)" stroke-width="1.5"/>
+        <text x="65"  y="103" text-anchor="middle" fill="#ff7a47" font-size="10" font-weight="600">REGISTER</text>
+        <text x="65"  y="115" text-anchor="middle" fill="#8aaac8" font-size="8">email · phone · role</text>
+        <text x="65"  y="127" text-anchor="middle" fill="#8aaac8" font-size="8">BCrypt encode + save</text>
+        <path d="M120 110 L145 110" stroke="rgba(255,90,31,.6)" stroke-width="1.5" fill="none" marker-end="url(#af)"/>
+        <text x="132" y="104" text-anchor="middle" fill="rgba(255,90,31,.6)" font-size="7.5">POST</text>
+
+        <!-- box 2: OTP EMAIL -->
+        <rect x="145" y="84" width="110" height="52" rx="7" fill="#0e2035" stroke="rgba(41,182,246,.55)" stroke-width="1.5"/>
+        <text x="200" y="103" text-anchor="middle" fill="var(--ice)"   font-size="10" font-weight="600">OTP EMAIL</text>
+        <text x="200" y="115" text-anchor="middle" fill="#8aaac8" font-size="8">6-digit · 10 min expiry</text>
+        <text x="200" y="127" text-anchor="middle" fill="#8aaac8" font-size="8">@Async Gmail SMTP</text>
+        <path d="M255 110 L280 110" stroke="rgba(41,182,246,.6)" stroke-width="1.5" fill="none" marker-end="url(#ai)"/>
+
+        <!-- box 3: VERIFY OTP -->
+        <rect x="280" y="84" width="110" height="52" rx="7" fill="#0e2035" stroke="rgba(38,208,138,.55)" stroke-width="1.5"/>
+        <text x="335" y="103" text-anchor="middle" fill="var(--leaf)" font-size="10" font-weight="600">VERIFY OTP</text>
+        <text x="335" y="115" text-anchor="middle" fill="#8aaac8" font-size="8">check expiry + used flag</text>
+        <text x="335" y="127" text-anchor="middle" fill="#8aaac8" font-size="8">user.enabled = true</text>
+        <path d="M390 110 L415 110" stroke="rgba(38,208,138,.6)" stroke-width="1.5" fill="none" marker-end="url(#al)"/>
+
+        <!-- box 4: LOGIN -->
+        <rect x="415" y="84" width="110" height="52" rx="7" fill="#0e2035" stroke="rgba(255,90,31,.55)" stroke-width="1.5"/>
+        <text x="470" y="103" text-anchor="middle" fill="#ff7a47"   font-size="10" font-weight="600">LOGIN</text>
+        <text x="470" y="115" text-anchor="middle" fill="#8aaac8" font-size="8">check blocked + enabled</text>
+        <text x="470" y="127" text-anchor="middle" fill="#8aaac8" font-size="8">BCrypt.matches()</text>
+        <path d="M525 110 L555 110" stroke="rgba(255,186,46,.6)" stroke-width="1.5" fill="none" marker-end="url(#ag)"/>
+
+        <!-- box 5: JWT -->
+        <rect x="555" y="84" width="110" height="52" rx="7" fill="#0e2035" stroke="rgba(255,186,46,.55)" stroke-width="1.5"/>
+        <text x="610" y="103" text-anchor="middle" fill="var(--gold)" font-size="10" font-weight="600">JWT ISSUED</text>
+        <text x="610" y="115" text-anchor="middle" fill="#8aaac8" font-size="8">HMAC-SHA256 signed</text>
+        <text x="610" y="127" text-anchor="middle" fill="#8aaac8" font-size="8">HttpOnly cookie 24hr</text>
+        <path d="M665 110 L695 110" stroke="rgba(38,208,138,.6)" stroke-width="1.5" fill="none" marker-end="url(#al)"/>
+
+        <!-- split point -->
+        <circle cx="695" cy="110" r="4.5" fill="rgba(38,208,138,.8)"/>
+        <!-- admin -->
+        <path d="M699 110 L710 110 L710 90 L800 90" stroke="rgba(255,77,124,.5)" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+        <text x="750" y="83" text-anchor="middle" fill="rgba(255,77,124,.7)" font-size="7.5">ADMIN</text>
+        <!-- buyer -->
+        <path d="M699 110 L722 110" stroke="rgba(38,208,138,.5)" stroke-width="1.5" fill="none" marker-end="url(#al)"/>
+        <text x="710" y="104" text-anchor="middle" fill="rgba(38,208,138,.7)" font-size="7.5">BUYER</text>
+        <!-- seller -->
+        <path d="M699 110 L710 110 L710 130 L800 130" stroke="rgba(156,109,255,.5)" stroke-width="1.5" fill="none" marker-end="url(#av)"/>
+        <text x="750" y="143" text-anchor="middle" fill="rgba(156,109,255,.7)" font-size="7.5">SELLER</text>
+
+        <!-- role boxes -->
+        <rect x="800" y="82"  width="118" height="19" rx="4" fill="#0e2035" stroke="rgba(255,77,124,.4)"   stroke-width="1"/>
+        <text x="859" y="95"  text-anchor="middle" fill="rgba(255,77,124,.9)"   font-size="8.5">/admin/dashboard</text>
+        <rect x="800" y="102" width="118" height="19" rx="4" fill="#0e2035" stroke="rgba(38,208,138,.4)"   stroke-width="1"/>
+        <text x="859" y="115" text-anchor="middle" fill="rgba(38,208,138,.9)"   font-size="8.5">/buyer/home</text>
+        <rect x="800" y="122" width="118" height="19" rx="4" fill="#0e2035" stroke="rgba(156,109,255,.4)"  stroke-width="1"/>
+        <text x="859" y="135" text-anchor="middle" fill="rgba(156,109,255,.9)"  font-size="8.5">/seller/dashboard</text>
+
+        <!-- error paths -->
+        <path d="M200 136 Q200 178 335 178 Q470 178 470 136" stroke="rgba(255,77,124,.3)" stroke-width="1.2" fill="none" stroke-dasharray="4,3"/>
+        <text x="335" y="192" text-anchor="middle" fill="rgba(255,77,124,.6)" font-size="8">expired / wrong OTP → AuthException → re-render form</text>
+        <path d="M470 136 Q470 205 610 205" stroke="rgba(255,77,124,.25)" stroke-width="1.2" fill="none" stroke-dasharray="4,3"/>
+        <text x="560" y="218" text-anchor="middle" fill="rgba(255,77,124,.55)" font-size="8">blocked / not enabled / wrong password → AuthException</text>
+      </svg>
+    </div>
+
+    <!-- PURCHASE FLOW -->
+    <div class="fcard">
+      <div class="ftit">🛒 Buyer Purchase Flow — Browse to Delivered</div>
+      <svg viewBox="0 0 1050 265" style="min-width:820px;max-width:100%;height:auto;display:block;font-family:Fira Code">
+        <defs>
+          <marker id="bf"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,90,31,.75)"/></marker>
+          <marker id="bi"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(41,182,246,.75)"/></marker>
+          <marker id="bl"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(38,208,138,.75)"/></marker>
+          <marker id="bg"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,186,46,.75)"/></marker>
+          <marker id="br"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,77,124,.75)"/></marker>
+          <marker id="bv"  markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(156,109,255,.75)"/></marker>
+        </defs>
+
+        <rect x="10"  y="105" width="100" height="50" rx="7" fill="#0e2035" stroke="rgba(41,182,246,.55)" stroke-width="1.5"/>
+        <text x="60"  y="124" text-anchor="middle" fill="var(--ice)"   font-size="9.5" font-weight="600">BROWSE</text>
+        <text x="60"  y="136" text-anchor="middle" fill="#8aaac8" font-size="8">keyword/category</text>
+        <text x="60"  y="147" text-anchor="middle" fill="#8aaac8" font-size="8">active products only</text>
+        <path d="M110 130 L138 130" stroke="rgba(255,90,31,.6)" stroke-width="1.5" fill="none" marker-end="url(#bf)"/>
+
+        <rect x="138" y="105" width="105" height="50" rx="7" fill="#0e2035" stroke="rgba(255,90,31,.55)" stroke-width="1.5"/>
+        <text x="190" y="122" text-anchor="middle" fill="#ff7a47" font-size="9.5" font-weight="600">CART</text>
+        <text x="190" y="134" text-anchor="middle" fill="#8aaac8" font-size="8">add · qty · remove</text>
+        <text x="190" y="144" text-anchor="middle" fill="#8aaac8" font-size="8">stock check ①</text>
+        <text x="190" y="153" text-anchor="middle" fill="#8aaac8" font-size="7.5">cart badge in navbar</text>
+        <path d="M243 130 L273 130" stroke="rgba(38,208,138,.6)" stroke-width="1.5" fill="none" marker-end="url(#bl)"/>
+
+        <rect x="273" y="105" width="110" height="50" rx="7" fill="#0e2035" stroke="rgba(38,208,138,.55)" stroke-width="1.5"/>
+        <text x="328" y="122" text-anchor="middle" fill="var(--leaf)" font-size="9.5" font-weight="600">CHECKOUT</text>
+        <text x="328" y="134" text-anchor="middle" fill="#8aaac8" font-size="8">address form</text>
+        <text x="328" y="144" text-anchor="middle" fill="#8aaac8" font-size="8">COD or RAZORPAY</text>
+        <text x="328" y="153" text-anchor="middle" fill="#8aaac8" font-size="7.5">empty cart → redirect</text>
+
+        <!-- placeOrder annotation box -->
+        <rect x="360" y="55" width="145" height="40" rx="5" fill="rgba(156,109,255,.06)" stroke="rgba(156,109,255,.3)" stroke-width="1"/>
+        <text x="432" y="72"  text-anchor="middle" fill="rgba(156,109,255,.9)" font-size="8.5" font-weight="600">OrderService.placeOrder()</text>
+        <text x="432" y="84"  text-anchor="middle" fill="#8aaac8" font-size="7.5">stock re-checked ② · price snapshot ③ · stock decremented · cart cleared</text>
+        <path d="M383 130 L410 130 L410 95" stroke="rgba(156,109,255,.5)" stroke-width="1.3" fill="none" marker-end="url(#bv)"/>
+
+        <!-- branch point -->
+        <circle cx="383" cy="130" r="4.5" fill="rgba(156,109,255,.8)"/>
+
+        <!-- COD branch down -->
+        <path d="M383 130 L383 177 L460 177" stroke="rgba(41,182,246,.5)" stroke-width="1.5" fill="none" marker-end="url(#bi)"/>
+        <text x="418" y="171" fill="rgba(41,182,246,.7)" font-size="8">COD</text>
+        <rect x="460" y="162" width="115" height="30" rx="6" fill="#0e2035" stroke="rgba(41,182,246,.5)" stroke-width="1.5"/>
+        <text x="517" y="177" text-anchor="middle" fill="var(--ice)" font-size="9" font-weight="600">COD ORDER</text>
+        <text x="517" y="188" text-anchor="middle" fill="#8aaac8" font-size="7.5">payment=SUCCESS · PROCESSING</text>
+
+        <!-- Razorpay branch up -->
+        <path d="M383 105 L383 70 L460 70" stroke="rgba(255,77,124,.5)" stroke-width="1.5" fill="none" marker-end="url(#br)"/>
+        <text x="418" y="64" fill="rgba(255,77,124,.7)" font-size="8">RAZORPAY</text>
+        <rect x="460" y="55" width="115" height="30" rx="6" fill="#0e2035" stroke="rgba(255,77,124,.5)" stroke-width="1.5"/>
+        <text x="517" y="70" text-anchor="middle" fill="var(--rose)" font-size="9" font-weight="600">RAZORPAY.JS</text>
+        <text x="517" y="81" text-anchor="middle" fill="#8aaac8" font-size="7.5">popup · UPI/Card/NetBanking</text>
+
+        <!-- callback -->
+        <path d="M575 70 L608 70" stroke="rgba(255,186,46,.6)" stroke-width="1.5" fill="none" marker-end="url(#bg)"/>
+        <rect x="608" y="55" width="130" height="30" rx="6" fill="#0e2035" stroke="rgba(255,186,46,.5)" stroke-width="1.5"/>
+        <text x="673" y="70" text-anchor="middle" fill="var(--gold)" font-size="9" font-weight="600">HMAC VERIFY</text>
+        <text x="673" y="81" text-anchor="middle" fill="#8aaac8" font-size="7.5">orderId|payId SHA256</text>
+
+        <!-- merge to ORDER CONFIRMED -->
+        <path d="M738 70 L775 70 L775 130" stroke="rgba(38,208,138,.5)" stroke-width="1.5" fill="none" marker-end="url(#bl)"/>
+        <path d="M575 177 L775 177 L775 153" stroke="rgba(38,208,138,.5)" stroke-width="1.5" fill="none" marker-end="url(#bl)"/>
+
+        <rect x="732" y="130" width="120" height="50" rx="7" fill="#0f2030" stroke="rgba(38,208,138,.7)" stroke-width="2"/>
+        <text x="792" y="149" text-anchor="middle" fill="var(--leaf)" font-size="9.5" font-weight="600">ORDER ✓</text>
+        <text x="792" y="161" text-anchor="middle" fill="#8aaac8" font-size="8">ORDER_PLACED notif sent</text>
+        <text x="792" y="172" text-anchor="middle" fill="#8aaac8" font-size="8">redirect /buyer/orders</text>
+        <path d="M852 155 L883 155" stroke="rgba(156,109,255,.6)" stroke-width="1.5" fill="none" marker-end="url(#bv)"/>
+
+        <!-- TRACK -->
+        <rect x="883" y="128" width="120" height="55" rx="7" fill="#0e2035" stroke="rgba(156,109,255,.55)" stroke-width="1.5"/>
+        <text x="943" y="148" text-anchor="middle" fill="var(--violet)" font-size="9.5" font-weight="600">TRACK ORDER</text>
+        <text x="943" y="160" text-anchor="middle" fill="#8aaac8" font-size="8">PROCESSING → SHIPPED</text>
+        <text x="943" y="171" text-anchor="middle" fill="#8aaac8" font-size="8">→ DELIVERED</text>
+        <text x="943" y="181" text-anchor="middle" fill="#8aaac8" font-size="7.5">cancel → stock restored</text>
+
+        <!-- HMAC fail -->
+        <path d="M673 85 Q673 230 517 230 Q370 230 328 205" stroke="rgba(255,77,124,.25)" stroke-width="1.2" fill="none" stroke-dasharray="4,3" marker-end="url(#br)"/>
+        <text x="490" y="245" text-anchor="middle" fill="rgba(255,77,124,.55)" font-size="8">HMAC mismatch → PaymentException → payment.status = FAILED</text>
+      </svg>
+    </div>
+
+    <!-- RAZORPAY DETAIL -->
+    <div class="fcard">
+      <div class="ftit">💳 Razorpay Integration — Detailed Flow</div>
+      <svg viewBox="0 0 950 185" style="min-width:720px;max-width:100%;height:auto;display:block;font-family:Fira Code">
+        <defs>
+          <marker id="rz1" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,77,124,.75)"/></marker>
+          <marker id="rz2" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,90,31,.75)"/></marker>
+          <marker id="rz3" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(41,182,246,.75)"/></marker>
+          <marker id="rz4" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,186,46,.75)"/></marker>
+          <marker id="rz5" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(156,109,255,.75)"/></marker>
+          <marker id="rz6" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(38,208,138,.75)"/></marker>
+        </defs>
+
+        <rect x="10"  y="68" width="130" height="50" rx="7" fill="#0e2035" stroke="rgba(255,77,124,.55)" stroke-width="1.5"/>
+        <text x="75"  y="87"  text-anchor="middle" fill="var(--rose)" font-size="9" font-weight="600">1. Create Order</text>
+        <text x="75"  y="99"  text-anchor="middle" fill="#8aaac8" font-size="8">Server → Razorpay API</text>
+        <text x="75"  y="110" text-anchor="middle" fill="#8aaac8" font-size="8">amount × 100 (paise)</text>
+        <path d="M140 93 L168 93" stroke="rgba(255,77,124,.6)" stroke-width="1.5" fill="none" marker-end="url(#rz1)"/>
+
+        <rect x="168" y="68" width="130" height="50" rx="7" fill="#0e2035" stroke="rgba(255,90,31,.55)" stroke-width="1.5"/>
+        <text x="233" y="87"  text-anchor="middle" fill="#ff7a47" font-size="9" font-weight="600">2. Razorpay Popup</text>
+        <text x="233" y="99"  text-anchor="middle" fill="#8aaac8" font-size="8">Razorpay.js in browser</text>
+        <text x="233" y="110" text-anchor="middle" fill="#8aaac8" font-size="8">key_id + razorpayOrderId</text>
+        <path d="M298 93 L326 93" stroke="rgba(255,90,31,.6)" stroke-width="1.5" fill="none" marker-end="url(#rz2)"/>
+
+        <rect x="326" y="68" width="130" height="50" rx="7" fill="#0e2035" stroke="rgba(41,182,246,.55)" stroke-width="1.5"/>
+        <text x="391" y="87"  text-anchor="middle" fill="var(--ice)" font-size="9" font-weight="600">3. User Pays</text>
+        <text x="391" y="99"  text-anchor="middle" fill="#8aaac8" font-size="8">UPI / Card / NetBanking</text>
+        <text x="391" y="110" text-anchor="middle" fill="#8aaac8" font-size="8">Browser → Razorpay</text>
+        <path d="M456 93 L484 93" stroke="rgba(41,182,246,.6)" stroke-width="1.5" fill="none" marker-end="url(#rz3)"/>
+
+        <rect x="484" y="68" width="145" height="50" rx="7" fill="#0e2035" stroke="rgba(255,186,46,.55)" stroke-width="1.5"/>
+        <text x="556" y="87"  text-anchor="middle" fill="var(--gold)" font-size="9" font-weight="600">4. Server Callback</text>
+        <text x="556" y="99"  text-anchor="middle" fill="#8aaac8" font-size="8">POST /buyer/payment/callback</text>
+        <text x="556" y="110" text-anchor="middle" fill="#8aaac8" font-size="8">razorpay_order_id + payment_id</text>
+        <path d="M629 93 L657 93" stroke="rgba(255,186,46,.6)" stroke-width="1.5" fill="none" marker-end="url(#rz4)"/>
+
+        <rect x="657" y="68" width="145" height="50" rx="7" fill="#0e2035" stroke="rgba(156,109,255,.55)" stroke-width="1.5"/>
+        <text x="729" y="87"  text-anchor="middle" fill="var(--violet)" font-size="9" font-weight="600">5. HMAC Verify</text>
+        <text x="729" y="99"  text-anchor="middle" fill="#8aaac8" font-size="8">HMAC(orderId|payId, secret)</text>
+        <text x="729" y="110" text-anchor="middle" fill="#8aaac8" font-size="8">compare with signature param</text>
+        <path d="M802 93 L832 93" stroke="rgba(38,208,138,.6)" stroke-width="1.5" fill="none" marker-end="url(#rz6)"/>
+
+        <rect x="832" y="68" width="108" height="50" rx="7" fill="#0f2030" stroke="rgba(38,208,138,.7)" stroke-width="2"/>
+        <text x="886" y="87"  text-anchor="middle" fill="var(--leaf)" font-size="9" font-weight="600">6. SUCCESS ✓</text>
+        <text x="886" y="99"  text-anchor="middle" fill="#8aaac8" font-size="8">payment.status=SUCCESS</text>
+        <text x="886" y="110" text-anchor="middle" fill="#8aaac8" font-size="8">order.status=PROCESSING</text>
+
+        <!-- fail annotation -->
+        <path d="M729 118 Q729 155 557 155 Q390 155 328 155" stroke="rgba(255,77,124,.35)" stroke-width="1.2" fill="none" stroke-dasharray="4,3" marker-end="url(#rz1)"/>
+        <text x="528" y="168" text-anchor="middle" fill="rgba(255,77,124,.65)" font-size="8.5">signature mismatch → throw PaymentException("Payment verification failed") → payment.status = FAILED</text>
+
+        <!-- step labels -->
+        <text x="75"  y="62" text-anchor="middle" fill="rgba(255,77,124,.5)"   font-size="8" font-family="Fira Code">PaymentService</text>
+        <text x="233" y="62" text-anchor="middle" fill="rgba(255,90,31,.5)"    font-size="8" font-family="Fira Code">PaymentController</text>
+        <text x="391" y="62" text-anchor="middle" fill="rgba(41,182,246,.5)"   font-size="8" font-family="Fira Code">Browser</text>
+        <text x="556" y="62" text-anchor="middle" fill="rgba(255,186,46,.5)"   font-size="8" font-family="Fira Code">PaymentController</text>
+        <text x="729" y="62" text-anchor="middle" fill="rgba(156,109,255,.5)"  font-size="8" font-family="Fira Code">PaymentService</text>
+        <text x="886" y="62" text-anchor="middle" fill="rgba(38,208,138,.5)"   font-size="8" font-family="Fira Code">DB saved</text>
+      </svg>
+    </div>
+
+    <!-- ORDER CANCELLATION -->
+    <div class="fcard">
+      <div class="ftit">🚫 Order Cancellation Flow — Stock Restoration</div>
+      <svg viewBox="0 0 860 170" style="min-width:680px;max-width:100%;height:auto;display:block;font-family:Fira Code">
+        <defs>
+          <marker id="cx1" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,77,124,.75)"/></marker>
+          <marker id="cx2" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(38,208,138,.75)"/></marker>
+          <marker id="cx3" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0L0,7L7,3.5z" fill="rgba(255,186,46,.75)"/></marker>
+        </defs>
+
+        <rect x="10"  y="65" width="150" height="50" rx="7" fill="#0e2035" stroke="rgba(255,77,124,.55)" stroke-width="1.5"/>
+        <text x="85"  y="85"  text-anchor="middle" fill="var(--rose)"   font-size="9.5" font-weight="600">POST /orders/cancel/{id}</text>
+        <text x="85"  y="97"  text-anchor="middle" fill="#8aaac8" font-size="8">order.buyer.email == auth?</text>
+        <text x="85"  y="108" text-anchor="middle" fill="#8aaac8" font-size="8">ownership check</text>
+        <path d="M160 90 L188 90" stroke="rgba(255,77,124,.6)" stroke-width="1.5" fill="none" marker-end="url(#cx1)"/>
+
+        <rect x="188" y="65" width="155" height="50" rx="7" fill="#0e2035" stroke="rgba(255,90,31,.55)" stroke-width="1.5"/>
+        <text x="265" y="85"  text-anchor="middle" fill="#ff7a47" font-size="9.5" font-weight="600">Status Check</text>
+        <text x="265" y="97"  text-anchor="middle" fill="#8aaac8" font-size="8">order.status == DELIVERED?</text>
+        <text x="265" y="108" text-anchor="middle" fill="#8aaac8" font-size="8">→ exception, cannot cancel</text>
+        <path d="M343 90 L375 90" stroke="rgba(38,208,138,.6)" stroke-width="1.5" fill="none" marker-end="url(#cx2)"/>
+        <text x="359" y="82" text-anchor="middle" fill="rgba(38,208,138,.7)" font-size="8">NOT delivered</text>
+
+        <rect x="375" y="65" width="170" height="50" rx="7" fill="#0e2035" stroke="rgba(38,208,138,.55)" stroke-width="1.5"/>
+        <text x="460" y="83"  text-anchor="middle" fill="var(--leaf)" font-size="9.5" font-weight="600">Restore Stock</text>
+        <text x="460" y="95"  text-anchor="middle" fill="#8aaac8" font-size="8">for each OrderItem:</text>
+        <text x="460" y="106" text-anchor="middle" fill="#8aaac8" font-size="8">product.stockQty += item.qty</text>
+        <path d="M545 90 L577 90" stroke="rgba(255,186,46,.6)" stroke-width="1.5" fill="none" marker-end="url(#cx3)"/>
+
+        <rect x="577" y="65" width="155" height="50" rx="7" fill="#0e2035" stroke="rgba(255,186,46,.55)" stroke-width="1.5"/>
+        <text x="654" y="83"  text-anchor="middle" fill="var(--gold)" font-size="9.5" font-weight="600">Update Status</text>
+        <text x="654" y="95"  text-anchor="middle" fill="#8aaac8" font-size="8">order.status = CANCELLED</text>
+        <text x="654" y="106" text-anchor="middle" fill="#8aaac8" font-size="8">payment.status = REFUNDED</text>
+        <path d="M732 90 L762 90" stroke="rgba(38,208,138,.6)" stroke-width="1.5" fill="none" marker-end="url(#cx2)"/>
+
+        <rect x="762" y="65" width="88" height="50" rx="7" fill="#0f2030" stroke="rgba(38,208,138,.7)" stroke-width="2"/>
+        <text x="806" y="85"  text-anchor="middle" fill="var(--leaf)" font-size="9.5" font-weight="600">DONE ✓</text>
+        <text x="806" y="97"  text-anchor="middle" fill="#8aaac8" font-size="8">notification sent</text>
+        <text x="806" y="108" text-anchor="middle" fill="#8aaac8" font-size="8">redirect /orders</text>
+
+        <!-- annotation -->
+        <text x="430" y="145" text-anchor="middle" fill="rgba(38,208,138,.65)" font-size="9" font-family="Fira Code">stock restored per-item · buyer notified with ORDER_STATUS_UPDATED · idempotent under @Transactional</text>
+      </svg>
+    </div>
+
+    <!-- NOTIFICATION FLOW -->
+    <div class="fcard">
+      <div class="ftit">🔔 Notification Event Triggers</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.5rem">
+        <div style="background:var(--s2);border:1px solid rgba(38,208,138,.35);border-radius:8px;padding:1rem">
+          <div style="font-family:var(--M);font-size:.68rem;color:var(--leaf);font-weight:600;margin-bottom:.6rem">ORDER_PLACED</div>
+          <div style="font-size:.75rem;color:var(--fg2)">Triggered by: <code>OrderService.placeOrder()</code></div>
+          <div style="font-size:.75rem;color:var(--fg3);margin-top:.3rem">Recipient: <strong style="color:var(--fg)">Buyer</strong></div>
+        </div>
+        <div style="background:var(--s2);border:1px solid rgba(156,109,255,.35);border-radius:8px;padding:1rem">
+          <div style="font-family:var(--M);font-size:.68rem;color:var(--violet);font-weight:600;margin-bottom:.6rem">ORDER_STATUS_UPDATED</div>
+          <div style="font-size:.75rem;color:var(--fg2)">Triggered by: <code>OrderService.updateOrderStatus()</code> and <code>cancelOrder()</code></div>
+          <div style="font-size:.75rem;color:var(--fg3);margin-top:.3rem">Recipient: <strong style="color:var(--fg)">Buyer</strong></div>
+        </div>
+        <div style="background:var(--s2);border:1px solid rgba(255,77,124,.35);border-radius:8px;padding:1rem">
+          <div style="font-family:var(--M);font-size:.68rem;color:var(--rose);font-weight:600;margin-bottom:.6rem">ACCOUNT_BLOCKED</div>
+          <div style="font-size:.75rem;color:var(--fg2)">Triggered by: <code>AdminService.blockUser()</code></div>
+          <div style="font-size:.75rem;color:var(--fg3);margin-top:.3rem">Recipient: <strong style="color:var(--fg)">Blocked User</strong></div>
+        </div>
+        <div style="background:var(--s2);border:1px solid rgba(255,90,31,.35);border-radius:8px;padding:1rem">
+          <div style="font-family:var(--M);font-size:.68rem;color:var(--fire);font-weight:600;margin-bottom:.6rem">LOW_STOCK</div>
+          <div style="font-size:.75rem;color:var(--fg2)">Triggered by: <code>OrderService</code> when <code>product.stockQty &lt; 5</code> after order placed</div>
+          <div style="font-size:.75rem;color:var(--fg3);margin-top:.3rem">Recipient: <strong style="color:var(--fg)">Product Seller</strong></div>
+        </div>
+        <div style="background:var(--s2);border:1px solid rgba(38,208,138,.35);border-radius:8px;padding:1rem">
+          <div style="font-family:var(--M);font-size:.68rem;color:var(--leaf);font-weight:600;margin-bottom:.6rem">REVIEW_ADDED</div>
+          <div style="font-size:.75rem;color:var(--fg2)">Triggered by: <code>ReviewService.addReview()</code></div>
+          <div style="font-size:.75rem;color:var(--fg3);margin-top:.3rem">Recipient: <strong style="color:var(--fg)">Product Seller</strong></div>
+        </div>
+        <div style="background:var(--s2);border:1px solid rgba(255,186,46,.35);border-radius:8px;padding:1rem">
+          <div style="font-family:var(--M);font-size:.68rem;color:var(--gold);font-weight:600;margin-bottom:.6rem">GENERAL</div>
+          <div style="font-size:.75rem;color:var(--fg2)">Triggered by: admin or system broadcast event</div>
+          <div style="font-size:.75rem;color:var(--fg3);margin-top:.3rem">Recipient: <strong style="color:var(--fg)">Any User</strong></div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;font-size:.78rem;color:var(--fg3);font-family:var(--M);padding:.5rem .75rem;background:rgba(255,255,255,.02);border-radius:6px;border-left:2px solid var(--bd)">
+        Unread count shown as navbar badge on every protected page via <code style="color:var(--leaf)">notificationService.getUnreadCount(email)</code> injected into Model
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════ MODULES ══════════════════ -->
+<section class="sec" id="modules">
+<div class="w">
+  <div class="stag">04 · Module Ownership</div>
+  <h2 class="stit">Team &amp; Module Map</h2>
+  <p class="ssub">Each team member owns specific files. Stage only your files in every git commit to prevent merge conflicts.</p>
+
+  <div class="mg">
+    <div class="mc m1">
+      <div class="mh">🔴 Benhur</div>
+      <div class="mb">
+        <div class="mi">SecurityConfig.java</div>
+        <div class="mi">JwtUtil.java</div>
+        <div class="mi">JwtAuthenticationFilter.java</div>
+        <div class="mi">UserDetailsServiceImpl.java</div>
+        <div class="mi">AuthController.java</div>
+        <div class="mi">AuthService.java</div>
+        <div class="mi">AdminController.java</div>
+        <div class="mi">AdminService.java</div>
+        <div class="mi">AppConfig.java</div>
+        <div class="mi">DataInitializer.java</div>
+        <div class="mi">WebConfig.java + AsyncConfig.java</div>
+        <div class="mi">application.properties</div>
+        <div class="mi">templates/auth/*</div>
+        <div class="mi">templates/admin/dashboard.html</div>
+        <div class="mi">templates/admin/users.html</div>
+      </div>
+    </div>
+    <div class="mc m2">
+      <div class="mh">🟢 Chandini</div>
+      <div class="mb">
+        <div class="mi">ProductService.java</div>
+        <div class="mi">CategoryService.java</div>
+        <div class="mi">ProductRepository.java</div>
+        <div class="mi">CategoryRepository.java</div>
+        <div class="mi">ProductDTO.java</div>
+        <div class="mi">CategoryDTO.java</div>
+        <div class="mi">templates/home.html</div>
+        <div class="mi">templates/seller/dashboard.html</div>
+        <div class="mi">templates/seller/products.html</div>
+        <div class="mi">templates/seller/add-product.html</div>
+        <div class="mi">templates/seller/edit-product.html</div>
+        <div class="mi">templates/admin/products.html</div>
+        <div class="mi">templates/admin/categories.html</div>
+      </div>
+    </div>
+    <div class="mc m3">
+      <div class="mh">🔵 Sai</div>
+      <div class="mb">
+        <div class="mi">CartService.java</div>
+        <div class="mi">WishlistService.java</div>
+        <div class="mi">BuyerController.java</div>
+        <div class="mi">CartRepository.java</div>
+        <div class="mi">CartItemRepository.java</div>
+        <div class="mi">WishlistRepository.java</div>
+        <div class="mi">templates/buyer/cart.html</div>
+        <div class="mi">templates/buyer/wishlist.html</div>
+        <div class="mi">templates/buyer/product-detail.html</div>
+        <div class="mi">templates/buyer/home.html</div>
+      </div>
+    </div>
+    <div class="mc m4">
+      <div class="mh">🟣 Naveen</div>
+      <div class="mb">
+        <div class="mi">OrderService.java</div>
+        <div class="mi">PaymentService.java</div>
+        <div class="mi">PaymentController.java</div>
+        <div class="mi">OrderRepository.java</div>
+        <div class="mi">PaymentRepository.java</div>
+        <div class="mi">CheckoutDTO.java</div>
+        <div class="mi">OrderDTO.java + OrderItemDTO.java</div>
+        <div class="mi">templates/buyer/checkout.html</div>
+        <div class="mi">templates/buyer/razorpay-payment.html</div>
+        <div class="mi">templates/buyer/orders.html</div>
+        <div class="mi">templates/buyer/order-detail.html</div>
+      </div>
+    </div>
+    <div class="mc m5">
+      <div class="mh">🟡 Veerababu</div>
+      <div class="mb">
+        <div class="mi">ReviewService.java</div>
+        <div class="mi">NotificationService.java</div>
+        <div class="mi">SellerController.java</div>
+        <div class="mi">ReviewRepository.java</div>
+        <div class="mi">NotificationRepository.java</div>
+        <div class="mi">templates/buyer/notifications.html</div>
+        <div class="mi">templates/seller/notifications.html</div>
+        <div class="mi">templates/seller/low-stock.html</div>
+        <div class="mi">templates/admin/orders.html</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIT MERGE ORDER -->
+  <div style="margin-top:2.5rem;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:1.5rem">
+    <div style="font-family:var(--M);font-size:.67rem;color:var(--fire);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem">PR Merge Order — prevents dependency conflicts</div>
+    <div style="display:flex;flex-direction:column;gap:.5rem">
+      <div style="display:flex;align-items:center;gap:.75rem">
+        <span style="font-family:var(--M);font-size:.7rem;background:rgba(255,90,31,.15);color:var(--fire);padding:2px 8px;border-radius:3px;min-width:24px;text-align:center">1</span>
+        <span style="font-family:var(--M);font-size:.75rem;color:var(--fire2)">feature/benhur-auth-admin</span>
+        <span style="font-size:.75rem;color:var(--fg3)">← security foundation must be merged first</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.75rem">
+        <span style="font-family:var(--M);font-size:.7rem;background:rgba(38,208,138,.15);color:var(--leaf);padding:2px 8px;border-radius:3px;min-width:24px;text-align:center">2</span>
+        <span style="font-family:var(--M);font-size:.75rem;color:var(--leaf)">feature/chandini-seller-product</span>
+        <span style="font-size:.75rem;color:var(--fg3)">← Product + Category entities needed by others</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.75rem">
+        <span style="font-family:var(--M);font-size:.7rem;background:rgba(255,186,46,.15);color:var(--gold);padding:2px 8px;border-radius:3px;min-width:24px;text-align:center">3</span>
+        <span style="font-family:var(--M);font-size:.75rem;color:var(--gold)">feature/veera-inventory-review-notification</span>
+        <span style="font-size:.75rem;color:var(--fg3)">← depends on products + users</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.75rem">
+        <span style="font-family:var(--M);font-size:.7rem;background:rgba(41,182,246,.15);color:var(--ice);padding:2px 8px;border-radius:3px;min-width:24px;text-align:center">4</span>
+        <span style="font-family:var(--M);font-size:.75rem;color:var(--ice)">feature/sai-buyer-cart</span>
+        <span style="font-size:.75rem;color:var(--fg3)">← cart + wishlist depends on products</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.75rem">
+        <span style="font-family:var(--M);font-size:.7rem;background:rgba(156,109,255,.15);color:var(--violet);padding:2px 8px;border-radius:3px;min-width:24px;text-align:center">5</span>
+        <span style="font-family:var(--M);font-size:.75rem;color:var(--violet)">feature/naveen-order-payment</span>
+        <span style="font-size:.75rem;color:var(--fg3)">← orders depend on cart being merged first</span>
+      </div>
+    </div>
+    <div style="margin-top:1rem;font-size:.78rem;color:var(--fg3);padding:.5rem .75rem;background:rgba(255,255,255,.02);border-radius:6px;border-left:2px solid var(--bd);font-family:var(--M)">
+      After all 5 PRs merged to develop → <code style="color:var(--gold)">git checkout main && git merge develop --no-ff -m "Release v1.0.0" && git tag -a v1.0.0</code>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<footer>
+  <strong>RevShop</strong> — System Diagrams &amp; Architecture Documentation<br/>
+  <span style="margin-top:.4rem;display:inline-block;opacity:.7">
+    🔴 Benhur &nbsp;·&nbsp; 🟢 Chandini &nbsp;·&nbsp; 🔵 Sai &nbsp;·&nbsp; 🟣 Naveen &nbsp;·&nbsp; 🟡 Veerababu
+    &nbsp;|&nbsp; Spring Boot 3.2 · MySQL 8.0 · March 2026 · v1.0.0
+  </span>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const p=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight))*100;
+  document.getElementById('prog').style.width=Math.min(p,100)+'%';
+});
+// Active nav tab
+const tabs=document.querySelectorAll('.tab');
+const secs=document.querySelectorAll('section[id]');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      tabs.forEach(t=>{
+        t.classList.toggle('active',t.getAttribute('href')==='#'+e.target.id);
+      });
+    }
+  });
+},{threshold:.25});
+secs.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
